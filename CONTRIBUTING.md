@@ -22,10 +22,10 @@ omarchy plugin validate .
 
 The panel tests load Omarchy's shell components from `/usr/share/omarchy/shell`, or from
 `OMARCHY_SHELL` (a checkout's `shell/` folder). CI runs them on the releases in `OMARCHY_REFS`
-(`.github/workflows/tests.yml`). Right now that is Omarchy 4.0.6, the current stable release, and
-Omarchy 4.5.0-rc3, the current 4.5 prerelease. The plugin adapts to each: 4.5 draws bar labels itself
-and has a system-wide animation switch; 4.0.6 does not. `tests/panel_test.py` checks both paths.
-PySide6 must stay below 6.12 (Qt 6.12's `Color` shadows Omarchy's in the harness).
+(`.github/workflows/tests.yml`). Right now that is Omarchy 4.6.0, the current stable release.
+PySide6 must stay below 6.12 (Qt 6.12's `Color` shadows Omarchy's in the harness). Real Qt 6.12
+shadows it in the shell too, so QML reads the palette as `Commons.Color` (`import qs.Commons as
+Commons`), never a bare `Color`.
 
 ## Preview
 

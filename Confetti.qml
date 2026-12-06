@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Milestone confetti burst: ~110 pieces drop from above with gravity,
 // horizontal flutter, rotation, and alpha fade. Fully stops when done.
@@ -9,8 +10,8 @@ Canvas {
   anchors.fill: parent
   antialiasing: true
 
-  property color glyphColor: Color.accent
-  property color fgColor: Color.foreground
+  property color glyphColor: Commons.Color.accent
+  property color fgColor: Commons.Color.foreground
 
   property var particles: []
   property bool running: false

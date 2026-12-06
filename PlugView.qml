@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import QtQuick.Controls as Controls
 import "Model.js" as Model
@@ -19,9 +20,9 @@ Item {
   readonly property bool editing: editorsFocused > 0
 
   readonly property string ff: panel ? panel.fontFamily : Style.font.family
-  readonly property color fg: Color.popups.text
+  readonly property color fg: Commons.Color.popups.text
   readonly property color dim: Qt.rgba(fg.r, fg.g, fg.b, 0.58)
-  readonly property color accent: panel ? panel.accent : Color.accent
+  readonly property color accent: panel ? panel.accent : Commons.Color.accent
   readonly property bool anim: panel ? panel.animations : true
   readonly property string period: panel ? panel.period : "all"
   readonly property string mode: panel ? panel.countMode : "both"
@@ -411,7 +412,7 @@ Item {
                 // The column is narrower than clones, repo views, and listing views. Wrap so the listing number stays.
                 wrapMode: Text.WordWrap
                 elide: Text.ElideNone
-                color: (modelData.access === "denied" || modelData.access === "missing") ? Color.urgent : root.dim
+                color: (modelData.access === "denied" || modelData.access === "missing") ? Commons.Color.urgent : root.dim
                 font.family: root.ff; font.pixelSize: Style.font.bodySmall
               }
             }
@@ -463,7 +464,7 @@ Item {
           visible: root.page === "overview" && root.repoError !== ""
           text: root.repoError
           textFormat: Text.PlainText
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: root.ff; font.pixelSize: Style.font.bodySmall
         }
 
@@ -494,7 +495,7 @@ Item {
               width: parent.width
               wrapMode: Text.WordWrap
               text: "The HowIsMyPlug app can't see this repo's traffic yet. Give it access on GitHub (you must own the repo)."
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.ff; font.pixelSize: Style.font.bodySmall
             }
             Button {
@@ -512,7 +513,7 @@ Item {
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: !root.repo ? "" : "GitHub only keeps 14 days, so " + root.repo.missed + " couldn't be read (the computer was off or the shell wasn't running)."
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.ff; font.pixelSize: Style.font.caption
           }
 
@@ -574,7 +575,7 @@ Item {
               objectName: "removeRepoButton"
               text: root.confirmRemove ? "Click again: delete its history" : "Stop tracking"
               bordered: true
-              foreground: Color.urgent
+              foreground: Commons.Color.urgent
               fontFamily: root.ff
               fontSize: Style.font.bodySmall
               onClicked: {
@@ -795,7 +796,7 @@ Item {
           wrapMode: Text.WordWrap
           text: PlugStore.pollError
           textFormat: Text.PlainText
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: root.ff; font.pixelSize: Style.font.caption
         }
         Text {
@@ -1150,6 +1151,9 @@ Item {
             objectName: signIn.objectName + "-tokenField"
             width: parent.width - saveTokenButton.width - makeToken.width - Style.space(12)
             password: true
+            // Omarchy 4.6's TextField spaces the dots with a binding on font.letterSpacing
+            // that reads `font` and so loops on itself; the same spacing, read from Style.
+            font.letterSpacing: text.length > 0 ? Math.round(Style.font.body * 0.25) : 0
             foreground: root.fg
             accent: root.accent
             placeholderText: "github_pat_…"
@@ -1186,7 +1190,7 @@ Item {
       wrapMode: Text.WordWrap
       text: root.tokenError || PlugStore.authError
       textFormat: Text.PlainText
-      color: Color.urgent
+      color: Commons.Color.urgent
       font.family: root.ff; font.pixelSize: Style.font.bodySmall
     }
   }

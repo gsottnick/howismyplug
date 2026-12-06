@@ -28,11 +28,11 @@ jobs:
     # without privilege escalation anywhere in this repo.
     container: ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5
     env:
-      # The Omarchy releases whose Commons/Ui the panel is tested against: the
-      # current stable one and the next one (the plugin adapts to each). Pinned
-      # to the tags' commits, so a change in Omarchy (or a moved tag) can't fail
-      # or change unrelated PRs; move them along as Omarchy ships.
-      OMARCHY_REFS: v4.0.6=237f1b4071a0bff2296c6d740ba2b9fd695ebfa0 v4.5.0-rc3=8d19ad75ace59af8b6ded52f8b2bec1b15adda7c
+      # The Omarchy release whose Commons/Ui the panel is tested against: the
+      # current stable one. Pinned to the tag's commit, so a change in Omarchy
+      # (or a moved tag) can't fail or change unrelated PRs; move it along as
+      # Omarchy ships.
+      OMARCHY_REFS: v4.6.0=1b37ae97a9c2f52ed8ad156182f6b6505175d10e
       DEBIAN_FRONTEND: noninteractive
     steps:
       - name: Install git, curl (the plugin fetches with it), Python, Qt's runtime libraries and D-Bus

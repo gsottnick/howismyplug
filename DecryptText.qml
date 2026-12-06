@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // TTE "decrypt"-style text: random glyphs settle into the real text from
 // left to right. Plays whenever `target` changes or play() is called.
@@ -7,8 +8,8 @@ Text {
   id: root
 
   property string target: ""
-  property color scrambleColor: Color.accent
-  property color settledColor: Color.foreground
+  property color scrambleColor: Commons.Color.accent
+  property color settledColor: Commons.Color.foreground
   property int duration: 900
   property string glyphs: "0123456789ABCDEF$#%&*+=<>?@~▓▒░"
 
