@@ -331,6 +331,8 @@ class FileView(QObject):
 
     watchChanges = _flag("_watch_changes", False)
     printErrors = _flag("_print_errors", True)
+    preload = _flag("_preload", True)   # Omarchy 4.6 sets it
+    blockAllReads = _flag("_block_all_reads", False)   # Omarchy 4.6 sets it (Commons/WatchedFile)
     blockLoadingUntilLoaded = _flag("_block", False)
     blockLoading = _flag("_block_loading", False)   # Quickshell's name for it (Omarchy 4.5 sets it)
     del _flag
@@ -354,17 +356,20 @@ class FileView(QObject):
 @QmlElement
 class IpcHandler(QObject):
     """Accepts the declaration so panels load; the harness calls methods directly.
-    Its properties notify, so bindings over them (Omarchy 4.5's IpcRegistry) are fine."""
+    Each property has its own change signal, as in Quickshell: Omarchy 4.6's
+    ShellIpc binds `enabled` to a call that reads `target`, so a shared signal
+    would re-run that binding whenever it writes `enabled` (a binding loop)."""
 
-    changed = Signal()
+    targetChanged = Signal()
+    enabledChanged = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self._target = ""
         self._enabled = True
 
-    target = declare(str, "_target", changed, "")
-    enabled = declare(bool, "_enabled", changed, True)
+    target = declare(str, "_target", targetChanged, "")
+    enabled = declare(bool, "_enabled", enabledChanged, True)
 
 
 @QmlElement

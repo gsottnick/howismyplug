@@ -118,6 +118,7 @@ class Region(QObject):
     y = declare(int, "_y", changed, 0)
     width = declare(int, "_width", changed, 0)
     height = declare(int, "_height", changed, 0)
+    item = declare(QObject, "_item", changed, None)   # Omarchy 4.6 KeyboardPanel masks to its card
 
 
 @QmlElement

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -15,7 +16,7 @@ Panel {
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   function pick(key, allowed, fallback) {
@@ -34,7 +35,7 @@ Panel {
   }
   readonly property string panelSize: pick("panelSize", ["compact", "normal", "tall"], "normal")
   readonly property string accentRole: pick("accent", ["theme", "foreground", "urgent"], "theme")
-  readonly property color accent: accentRole === "foreground" ? Color.foreground : (accentRole === "urgent" ? Color.urgent : Color.accent)
+  readonly property color accent: accentRole === "foreground" ? Commons.Color.foreground : (accentRole === "urgent" ? Commons.Color.urgent : Commons.Color.accent)
   // Off when the user turns them off here, or when Omarchy's own animations
   // are off (Omarchy 4.5+: `omarchy toggle animations`, read as Style.reduceMotion).
   readonly property bool animations: setting("animations", true) !== false && Style.reduceMotion !== true

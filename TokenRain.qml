@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Matrix-style rain of token glyphs behind the popup. Only animates while
 // `running` (the popup is open), so it costs nothing when closed.
@@ -7,7 +8,7 @@ Canvas {
   id: root
 
   property bool running: false
-  property color glyphColor: Color.accent
+  property color glyphColor: Commons.Color.accent
   property int cell: 14
   property string glyphs: "0123456789abcdef$¢∑⟨⟩{}<>/*+-=#"
 
